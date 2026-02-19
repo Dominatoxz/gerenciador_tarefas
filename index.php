@@ -28,34 +28,35 @@ if($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['name'])){
         }
     }
 }
-?>
+$tarefas = $pdo->query("SELECT id, nome, status, data_criacao FROM tarefas ORDER BY data_criacao DESC") -> fetchAll(PDO::FETCH_ASSOC);
 
+?>
 <!DOCTYPE html>
 <html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gerenciador de Tarefas</title>
-</head>
-<body>
-    <h1>Gerenciador de Tarefas</h1>
-    <form method="POST">
-        <fieldset>
-            <legend>Nova Tarefa</legend>
-            <label>
-                Tarefa: 
-                <input type="text" name="name" required/>
-            </label>
-            <input type="submit" value="Cadastrar"/>
-        </fieldset>
-    </form>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Gerenciador de Tarefas</title>
+    </head>
+    <body>
+        <h1>Gerenciador de Tarefas</h1>
+        <form method="POST">
+            <fieldset>
+                <legend>Nova Tarefa</legend>
+                <label>
+                    Tarefa: 
+                    <input type="text" name="name" required/>
+                </label>
+                <input type="submit" value="Cadastrar"/>
+            </fieldset>
+        </form>
 
-    <table>
-        <tr>
-            <th>ID</th>
-            <th>Tarefa</th>
-            <th>Ações</th>
-        </tr>
-    </table>
-</body>
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Tarefa</th>
+                <th>Ações</th>
+            </tr>
+        </table>
+    </body>
 </html>
